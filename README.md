@@ -51,30 +51,4 @@ Site codes: `SHDG` (Devonshire Green), `SHE` (Tinsley).
 3. **Meteorology confounds.** Year-to-year variation is partly wind direction / mixing height; no meteorological detrending is applied here.
 4. **2020 artefact.** The 2019→2020 drop is partly COVID lockdown; not representative of the long-term structural trend.
 5. **Tinsley PM2.5 sparse before 2022.** Results for that pollutant at SHE pre-2022 are not included in the summary.
-6. **SHDG 2021 and 2024 have <270 valid days** (flagged `completeness_ok=False` in `annual_summary.csv`); these figures should be treated with caution.
-
-## Reproduce
-
-```bash
-# 1. Create virtual environment (outside project directory)
-python3 -m venv /tmp/shef-venv
-source /tmp/shef-venv/bin/activate
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Download data (~10 MB total, ~2 minutes)
-python src/fetch.py
-
-# 4. Run analysis and generate figures
-python src/analyse.py
-
-# 5. Run tests
-pytest tests/
-```
-
-Raw RData files are not committed (gitignored). `data/daily_means.csv` and `data/annual_summary.csv` are committed and sufficient to reproduce the figures without re-fetching.
-
-## Source acknowledgement
-
-Data from the UK Automatic Urban and Rural Network (AURN), operated by Ricardo Energy & Environment on behalf of Defra and the Devolved Administrations. Published under the Open Government Licence v3.0.
+- **Daily aggregation has no minimum hourly-coverage threshold** — a day with few valid hourly readings averages the same as a complete day. Annual figures mitigate this with a ≥270-day completeness flag, but individual daily values should be treated as indicative.
